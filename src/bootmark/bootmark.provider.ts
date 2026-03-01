@@ -1,4 +1,3 @@
-// bookmark.providers.ts
 import { Provider } from '@nestjs/common';
 import { Connection } from 'mongoose';
 import { BookmarkSchema } from './schema/bookmark.schema';

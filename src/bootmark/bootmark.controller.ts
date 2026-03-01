@@ -19,26 +19,26 @@ export class BootmarkController {
 
   @Post()
   create(@Body() body: CreatBookMark) {
-    return this.bootmarkService.create(body);
+    return this.bootmarkService.createBookMark(body);
   }
 
   @Get()
   findAll() {
-    return this.bootmarkService.findAll();
+    return this.bootmarkService.findAllBookMarks();
   }
 
   @Get(':id')
   findOne(@Param('id' , ParseObjectIdPipe) id: string) {
-    return this.bootmarkService.findOne(id);
+    return this.bootmarkService.findOneBookMark(id);
   }
 
   @Patch(':id')
   update(@Param('id', ParseObjectIdPipe) id: string, @Body() body: UpdateBookMark) {
-    return this.bootmarkService.update(id, body);
+    return this.bootmarkService.updateBookMark(id, body);
   }
 
   @Delete(':id')
-  remove(@Param('id', ParseObjectIdPipe) id: string) {
-    return this.bootmarkService.remove(id);
+  delete(@Param('id', ParseObjectIdPipe) id: string) {
+    return this.bootmarkService.deleteBookMark(id);
   }
 }

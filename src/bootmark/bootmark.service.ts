@@ -1,5 +1,5 @@
 // bookmark.service.ts
-import { Inject, Injectable, NotFoundException } from '@nestjs/common';
+import { ConflictException, Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { Model } from 'mongoose';
 import { UpdateBookMark } from './dto/updateBookMark.dto';
 import { CreatBookMark } from './dto/createBookMark.dto';
@@ -11,29 +11,44 @@ export class BootmarkService {
     private readonly bookmarkModel: Model<any>,
   ) { }
 
-  async create(data: CreatBookMark) {
+  async createBookMark(data: CreatBookMark) {
+    const existing = await this.bookmarkModel.findOne({ url: data.url });
+    if (existing) throw new ConflictException('Bookmark already exists');
     return this.bookmarkModel.create(data);
   }
 
-  async findAll() {
+  async findAllBookMarks() {
     return this.bookmarkModel.find();
   }
 
-  async findOne(id: string) {
+  async findOneBookMark(id: string) {
     const bookmark = await this.bookmarkModel.findById(id);
     if (!bookmark) throw new NotFoundException('Bookmark not found');
     return bookmark;
   }
 
-  async update(id: string, data: UpdateBookMark) {
-    const updated = await this.bookmarkModel.findByIdAndUpdate(id, data, {
-      new: true,
-    });
-    if (!updated) throw new NotFoundException('Bookmark not found');
-    return updated;
+  async updateBookMark(id: string, data: UpdateBookMark) {
+    try {
+      const updated = await this.bookmarkModel.findByIdAndUpdate(
+        id,
+        data,
+        { new: true, runValidators: true }
+      );
+
+      if (!updated) {
+        throw new NotFoundException('Bookmark not found');
+      }
+
+      return updated;
+    } catch (error) {
+      if (error.code === 11000) {
+        throw new ConflictException('URL already exists');
+      }
+      throw error;
+    }
   }
 
-  async remove(id: string) {
+  async deleteBookMark(id: string) {
     const deleted = await this.bookmarkModel.findByIdAndDelete(id);
     if (!deleted) throw new NotFoundException('Bookmark not found');
     return { message: 'Bookmark deleted successfully' };

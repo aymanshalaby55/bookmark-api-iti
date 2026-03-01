@@ -19,8 +19,7 @@ export const databaseProviders: Provider[] = [
 
       try {
         const connection = await mongoose.connect(mongoUri);
-
-        logger.log('MongoDB connection established successfully');
+         logger.log('MongoDB connection established successfully');
 
         return connection;
       } catch (error) {
@@ -36,4 +35,4 @@ export const databaseProviders: Provider[] = [
   providers: [...databaseProviders],
   exports: [...databaseProviders],
 })
-export class DatabaseModule {}
+export class DatabaseModule { }

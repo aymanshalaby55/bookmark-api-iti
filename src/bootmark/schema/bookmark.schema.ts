@@ -8,6 +8,7 @@ export const BookmarkSchema = new mongoose.Schema({
   url: {
     type: String,
     required: true,
+    unique: true,
   },
   description: {
     type: String,
@@ -15,4 +16,5 @@ export const BookmarkSchema = new mongoose.Schema({
   tags: {
     type: [String],
   },
-});
+}, { timestamps: true });
+
